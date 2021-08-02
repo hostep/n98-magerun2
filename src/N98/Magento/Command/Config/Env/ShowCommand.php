@@ -29,6 +29,12 @@ class ShowCommand extends AbstractMagentoCommand
                 null,
                 InputOption::VALUE_OPTIONAL,
                 'Output Format. One of [' . implode(',', RendererFactory::getFormats()) . ']'
+            )
+            ->addOption(
+                'no-flatten-key',
+                null,
+                InputOption::VALUE_NONE,
+                'Don\'t require a flatten key, this implies the output will always be in json text as the value might be something different then a string'
             );
     }
 
@@ -64,11 +70,23 @@ class ShowCommand extends AbstractMagentoCommand
         ksort($flattenArray);
 
         if ($keyToShow !== null) {
-            if (!isset($flattenArray[$keyToShow])) {
-                throw new \InvalidArgumentException('Unknown key: ' . $keyToShow);
+            $fetchFromFlattenArray = $input->getOption('no-flatten-key') !== true;
+
+            if ($fetchFromFlattenArray) {
+                if (!isset($flattenArray[$keyToShow])) {
+                    throw new \InvalidArgumentException('Unknown key: ' . $keyToShow);
+                }
+
+                $output->writeln($flattenArray[$keyToShow]);
+            } else {
+                $value = $env->get($keyToShow);
+                if ($value === null) {
+                    throw new \InvalidArgumentException('Unknown key: ' . $keyToShow);
+                }
+
+                $output->writeln(json_encode($value, JSON_PRETTY_PRINT));
             }
 
-            $output->writeln($flattenArray[$keyToShow]);
         } else {
             $table =[];
 

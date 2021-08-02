@@ -40,4 +40,16 @@ class ShowCommandTest extends TestCase
             ]
         );
     }
+
+    public function testExecuteNoFlatten()
+    {
+        $this->assertDisplayContains(
+            [
+                'command' => 'config:env:show',
+                '--no-flatten-key' => true,
+                'key' => 'install'
+            ],
+            'date'
+        );
+    }
 }

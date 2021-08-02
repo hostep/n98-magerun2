@@ -349,6 +349,9 @@ n98-magerun2.phar config:env:show [options] [<key>]
 
 If no key is passed, the whole content of the file is displayed as table.
 
+Optionally you can provide the flag `--no-flatten-key` to view the whole contents of a key that contains a complex value,
+this output is always in json text format and the flag only applies when you provide an explicit key
+
 Examples:
 
 ```sh
@@ -357,6 +360,9 @@ n98-magerun2.phar config:env:show backend.frontName
 n98-magerun2.phar config:env:show --format=json
 n98-magerun2.phar config:env:show --format=csv
 n98-magerun2.phar config:env:show --format=xml
+
+n98-magerun2.phar config:env:show --no-flatten-key backend
+n98-magerun2.phar config:env:show --no-flatten-key cron_consumers_runner
 ```
 
 ---
